@@ -29,7 +29,8 @@
   --paper: rgba(252, 244, 222, 0.94);
   --shadow: 0 14px 40px rgba(107, 80, 32, 0.10);
   --gradient-end: #8d6b24;
-  --hero-background: #fff;
+  --hero-background: #fffffa;
+  --header-image-scale: 0.9;
   --reset-shadow: rgba(99, 73, 33, 0.08);
   --product-shadow: rgba(99, 73, 33, 0.06);
   --footer-ink: #897550;
@@ -82,6 +83,10 @@ button {
   max-width: 1080px;
   height: auto;
   margin: 0 auto;
+}
+
+[data-theme="cinema"] .hero img {
+  transform: scale(var(--header-image-scale));
 }
 
 .sticky-total {

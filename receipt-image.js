@@ -31,14 +31,18 @@ export async function downloadReceipt(event, image, { rows, total }) {
   const ctx = canvas.getContext("2d");
   const palette = getComputedStyle(document.body);
   const color = (name) => palette.getPropertyValue(name).trim();
+  const imageScale = Number(color("--header-image-scale") || 1);
 
   ctx.fillStyle = "#ffffff";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
-  if (imageReady) {
-    ctx.drawImage(image, 0, 0, width, headerHeight);
-  } else {
+  if (imageScale < 1 || !imageReady) {
     ctx.fillStyle = color("--hero-background");
     ctx.fillRect(0, 0, width, headerHeight);
+  }
+  if (imageReady) {
+    const imageWidth = width * imageScale;
+    const imageHeight = headerHeight * imageScale;
+    ctx.drawImage(image, (width - imageWidth) / 2, (headerHeight - imageHeight) / 2, imageWidth, imageHeight);
   }
 
   ctx.save();

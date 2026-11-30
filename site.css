@@ -22,7 +22,7 @@
   --accent: #74530b;
   --soft: #f9efd9;
   --dark: #2d2720;
-  --header: #fff;
+  --header: #fffffa;
 }
 
 [data-theme="statice"] {
@@ -73,6 +73,7 @@ h1, h2, h3, p { margin: 0; }
 .event-link:hover { border-color: var(--accent); box-shadow: 0 8px 24px #241e2b12; }
 .event-art { background: var(--header); border-bottom: 1px solid var(--line); }
 .event-art img { width: 100%; aspect-ratio: 16 / 5; object-fit: contain; }
+.event-card[data-theme="cinema"] .event-art img { transform: scale(0.9); }
 .event-info { display: grid; grid-template-rows: auto auto 1fr auto; padding: 21px 24px 22px; }
 .event-info time { color: var(--accent); font-size: 13px; font-weight: 750; font-variant-numeric: tabular-nums; }
 .event-info h3 { margin-top: 4px; font-size: clamp(21px, 3vw, 27px); line-height: 1.3; overflow-wrap: anywhere; }

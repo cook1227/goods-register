@@ -2,32 +2,37 @@ import { loadEvents, siteUrl, yen } from "./events.js";
 import { downloadReceipt } from "./receipt-image.js";
 
 const byId = (id) => document.getElementById(id);
-const status = byId("load-status");
+const loadStatus = byId("loadStatus");
 
 try {
   const eventId = new URLSearchParams(location.search).get("event");
   const events = await loadEvents();
   const event = events.find(({ id }) => id === eventId);
+
   if (event) {
     startRegister(event);
-    status.hidden = true;
-    byId("register-content").hidden = false;
+    byId("registerPage").hidden = false;
   } else {
-    status.textContent = "イベントが見つかりませんでした。まとめページから選び直してください。";
+    showError("イベントが見つかりませんでした。");
   }
 } catch {
-  status.textContent = "グッズ情報を読み込めませんでした。ページを再読み込みしてください。";
+  showError("グッズ情報を読み込めませんでした。ページを再読み込みしてください。");
+}
+
+function showError(message) {
+  loadStatus.textContent = message;
+  loadStatus.hidden = false;
 }
 
 function loadQuantities(storageKey, event) {
   let saved = {};
   try {
-    const local = localStorage.getItem(storageKey);
     const legacy = event.legacyStorageKey ? localStorage.getItem(event.legacyStorageKey) : null;
-    saved = JSON.parse(local ?? legacy) || {};
+    saved = JSON.parse(localStorage.getItem(storageKey) ?? legacy) || {};
   } catch {
-    // 保存データの読み込みに失敗しても、その場で数量を入力できる。
+    // ストレージを使えない環境でも、その場で数量を入力できる。
   }
+
   return Object.fromEntries(event.products.map(({ id, maxQty }) => {
     const value = Number.parseInt(saved[id], 10);
     const quantity = Number.isSafeInteger(value) && value > 0 ? value : 0;
@@ -36,49 +41,41 @@ function loadQuantities(storageKey, event) {
 }
 
 function startRegister(event) {
-  const storageKey = `maaya-goods:${event.id}`;
+  const storageKey = "maaya-goods:" + event.id;
   const quantities = loadQuantities(storageKey, event);
-  const header = byId("header-image");
-  const productList = byId("product-list");
-  const productTemplate = byId("product-template").content.firstElementChild;
-  const receiptList = byId("receipt-items");
-  const receiptTemplate = byId("receipt-item-template").content.firstElementChild;
+  const header = byId("headerImage");
+  const productList = byId("productList");
+  const productTemplate = byId("productTemplate").content.firstElementChild;
+  const receiptList = byId("receiptItems");
+  const receiptTemplate = byId("receiptRowTemplate").content.firstElementChild;
   const notice = byId("notice");
-  const bonus = event.bonus;
+  const title = event.title[0].toUpperCase() + event.title.slice(1);
 
   document.body.dataset.theme = event.theme;
-  document.title = `${event.title} グッズレジ｜内田真礼グッズレジまとめ`;
+  document.title = title + " Goods";
+  document.querySelector('meta[name="theme-color"]').content =
+    getComputedStyle(document.body).getPropertyValue("--hero-background").trim();
   header.src = siteUrl(event.image);
-  byId("event-date").dateTime = event.date;
-  byId("event-date").textContent = event.dateLabel;
-  byId("event-title").textContent = event.title;
-  byId("event-detail").textContent = event.detail;
-  if (event.source) {
-    byId("source-link").href = event.source;
-    byId("source").hidden = false;
-  }
-  if (bonus) {
-    byId("bonus-name").textContent = bonus.name;
-    byId("bonus-rule").textContent = `${yen(bonus.step)}ごとに1個（最大${bonus.max}個）`;
-    byId("bonus").hidden = false;
-  }
+  header.alt = title + " " + event.detail;
+  byId("receiptEvent").textContent = event.title;
+  byId("footerEvent").textContent = title;
 
-  const renderProducts = event.products.map((product) => {
+  const products = event.products.map((product) => ({
+    ...product,
+    name: product.note ? product.name + "（" + product.note + "）" : product.name
+  }));
+  const renderProducts = products.map((product) => {
     const card = productTemplate.cloneNode(true);
-    const note = card.querySelector(".product-note");
-    const quantity = card.querySelector(".quantity");
+    const quantity = card.querySelector(".qty");
     const subtotal = card.querySelector(".subtotal");
-    const decrease = card.querySelector(".decrease");
-    const increase = card.querySelector(".increase");
+    const decrease = card.querySelector(".minus");
+    const increase = card.querySelector(".plus");
 
     card.querySelector(".product-name").textContent = product.name;
     card.querySelector(".unit-price").textContent = yen(product.price);
-    const notes = [product.note, product.maxQty && `${product.maxQty}点まで`].filter(Boolean);
-    note.textContent = notes.join(" · ");
-    note.hidden = notes.length === 0;
-    card.querySelector(".quantity-control").setAttribute("aria-label", `${product.name}の数量`);
-    decrease.setAttribute("aria-label", `${product.name}を1個減らす`);
-    increase.setAttribute("aria-label", `${product.name}を1個増やす`);
+    card.querySelector(".qty-control").setAttribute("aria-label", product.name + "の数量");
+    decrease.setAttribute("aria-label", product.name + "を1個減らす");
+    increase.setAttribute("aria-label", product.name + "を1個増やす");
     decrease.addEventListener("click", () => changeQuantity(-1));
     increase.addEventListener("click", () => changeQuantity(1));
     productList.append(card);
@@ -86,7 +83,7 @@ function startRegister(event) {
     function render() {
       const value = quantities[product.id];
       quantity.textContent = value;
-      subtotal.textContent = value > 0 ? `小計 ${yen(product.price * value)}` : "";
+      subtotal.textContent = "小計 " + yen(product.price * value);
       card.classList.toggle("is-selected", value > 0);
       decrease.setAttribute("aria-disabled", String(value === 0));
       increase.setAttribute("aria-disabled", String(value === product.maxQty));
@@ -95,6 +92,7 @@ function startRegister(event) {
     function changeQuantity(delta) {
       const next = quantities[product.id] + delta;
       if (next < 0 || next > (product.maxQty ?? Infinity)) return;
+
       quantities[product.id] = next;
       notice.textContent = "";
       render();
@@ -109,30 +107,39 @@ function startRegister(event) {
   let receipt;
   updateReceipt();
 
-  byId("reset").addEventListener("click", () => {
+  byId("resetButton").addEventListener("click", () => {
     if (!receipt.rows.length || !window.confirm("数量をすべて0に戻しますか？")) return;
-    for (const product of event.products) quantities[product.id] = 0;
+
+    for (const product of products) quantities[product.id] = 0;
     renderProducts.forEach((render) => render());
     updateReceipt();
     saveQuantities();
     notice.textContent = "数量をリセットしました。";
   });
 
-  const save = byId("save-image");
+  byId("scrollTopButton").addEventListener("click", () => {
+    document.querySelector(".intro").scrollIntoView({ block: "start" });
+  });
+
+  const save = byId("saveImageButton");
+  const saveText = save.textContent.trim();
   save.addEventListener("click", async () => {
     if (!receipt.rows.length) {
-      notice.textContent = "商品を選んでから画像を保存してください。";
+      notice.textContent = "商品を1つ以上選んでから画像保存してください。";
       return;
     }
+
     save.disabled = true;
-    notice.textContent = "画像を作成中…";
+    save.textContent = "画像を作成中…";
+    notice.textContent = "";
     try {
       await downloadReceipt(event, header, receipt);
-      notice.textContent = "購入リストの画像を作成しました。";
+      notice.textContent = "購入リストをPNG画像で保存しました。";
     } catch {
-      notice.textContent = "画像を保存できませんでした。もう一度お試しください。";
+      notice.textContent = "画像保存に失敗しました。ブラウザのスクリーンショット機能をご利用ください。";
     } finally {
       save.disabled = false;
+      save.textContent = saveText;
     }
   });
 
@@ -140,30 +147,35 @@ function startRegister(event) {
     try {
       localStorage.setItem(storageKey, JSON.stringify(quantities));
     } catch {
-      // ストレージが使えない環境でも計算を続ける。
+      // ストレージを使えない環境でも計算を続ける。
     }
   }
 
   function updateReceipt() {
-    const rows = event.products.filter(({ id }) => quantities[id] > 0).map((product) => ({
+    const rows = products.filter(({ id }) => quantities[id] > 0).map((product) => ({
       ...product,
       quantity: quantities[product.id],
       subtotal: product.price * quantities[product.id]
     }));
     const total = rows.reduce((sum, row) => sum + row.subtotal, 0);
-    const bonusQuantity = bonus ? Math.min(Math.floor(total / bonus.step), bonus.max) : 0;
-    receipt = { rows, total, bonusQuantity };
+    receipt = { rows, total };
 
-    receiptList.replaceChildren(...rows.map((row) => {
-      const item = receiptTemplate.cloneNode(true);
-      item.querySelector(".receipt-name").textContent = row.name;
-      item.querySelector(".receipt-detail").textContent = `${yen(row.price)} × ${row.quantity}`;
-      item.querySelector(".receipt-price").textContent = yen(row.subtotal);
-      return item;
-    }));
-    byId("empty-receipt").hidden = rows.length > 0;
-    byId("sticky-total").textContent = yen(total);
-    byId("receipt-total").textContent = yen(total);
-    if (bonus) byId("bonus-quantity").textContent = `${bonusQuantity}個`;
+    if (rows.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "receipt-empty";
+      empty.textContent = "まだ商品が選ばれていません";
+      receiptList.replaceChildren(empty);
+    } else {
+      receiptList.replaceChildren(...rows.map((row) => {
+        const item = receiptTemplate.cloneNode(true);
+        item.querySelector(".receipt-row-name").textContent = row.name;
+        item.querySelector(".receipt-row-detail").textContent = yen(row.price) + " × " + row.quantity;
+        item.querySelector(".receipt-row-price").textContent = yen(row.subtotal);
+        return item;
+      }));
+    }
+
+    byId("stickyTotal").textContent = yen(total);
+    byId("receiptTotal").textContent = yen(total);
   }
 }

@@ -7,8 +7,6 @@
     "dateLabel": "2026.12.12（土）",
     "theme": "cinema",
     "image": "maaya-cinema-club.png",
-    "source": "https://maaya-fc.jp/news/?id=794",
-    "bonus": {"name": "まあやミニチャーム", "step": 10000, "max": 5},
     "products": [
       {"id": "flag", "name": "応援フラッグ -statice-", "price": 1800, "maxQty": 3, "note": "FC会員限定"},
       {"id": "postcard-book", "name": "LIVE PHOTO POSTCARD BOOK -statice-", "price": 2500, "maxQty": 3},
@@ -34,7 +32,6 @@
     "dateLabel": "2026.09.06 – 09.27",
     "theme": "statice",
     "image": "statice.png",
-    "source": "https://uchidamaaya.jp/live/20260906_live2026_statice/",
     "legacyStorageKey": "statice_goods_register_v2",
     "products": [
       {"id": "pamphlet", "name": "パンフレット", "price": 4000, "maxQty": 3},

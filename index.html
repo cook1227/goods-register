@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#241e2b">
+  <title>内田真礼グッズレジまとめ</title>
+  <link rel="stylesheet" href="./site.css">
+  <script type="module" src="./portal.js"></script>
+</head>
+<body>
+  <header class="portal-header">
+    <div class="container">
+      <h1 aria-label="内田真礼グッズレジまとめ">内田真礼<span>グッズレジまとめ</span></h1>
+      <p>イベントごとのグッズ代を計算して、購入リストを作れます。</p>
+    </div>
+  </header>
+  <main class="container portal-main" aria-labelledby="event-heading">
+    <h2 id="event-heading">イベント一覧</h2>
+    <div class="event-list" id="event-list"></div>
+    <p class="load-status" id="load-status" role="status">イベントを読み込み中…</p>
+    <noscript>グッズレジを表示するにはJavaScriptを有効にしてください。</noscript>
+  </main>
+  <template id="event-card">
+    <article class="event-card">
+      <a class="event-link">
+        <div class="event-art"><img alt="" width="640" height="200"></div>
+        <div class="event-info">
+          <time></time>
+          <h3></h3>
+          <p class="event-detail"></p>
+          <span class="event-action">グッズレジを開く <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
+    </article>
+  </template>
+</body>
+</html>

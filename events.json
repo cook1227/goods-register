@@ -1,0 +1,57 @@
+[
+  {
+    "id": "maaya-cinema-club-20261212",
+    "title": "MAAYA CINEMA CLUB",
+    "detail": "ユナイテッド・シネマ アクアシティお台場",
+    "date": "2026-12-12",
+    "dateLabel": "2026.12.12（土）",
+    "theme": "cinema",
+    "image": "maaya-cinema-club.png",
+    "source": "https://maaya-fc.jp/news/?id=794",
+    "bonus": {"name": "まあやミニチャーム", "step": 10000, "max": 5},
+    "products": [
+      {"id": "flag", "name": "応援フラッグ -statice-", "price": 1800, "maxQty": 3, "note": "FC会員限定"},
+      {"id": "postcard-book", "name": "LIVE PHOTO POSTCARD BOOK -statice-", "price": 2500, "maxQty": 3},
+      {"id": "sticker", "name": "ストローデコ風ランダムステッカー", "price": 500, "maxQty": 20, "note": "全8種"},
+      {"id": "card-stand", "name": "アクリルカードスタンド（特製ポストカード付き）", "price": 1800, "maxQty": 3, "note": "FC会員限定"},
+      {"id": "film-cards", "name": "フィルム風クリアカード6種セット", "price": 1500, "maxQty": 3},
+      {"id": "calendar", "name": "卓上カレンダー2027ver.", "price": 2700, "maxQty": 3},
+      {"id": "pamphlet", "name": "パンフレット", "price": 4000},
+      {"id": "hoodie-l", "name": "ジップパーカー（L）", "price": 8500},
+      {"id": "hoodie-xl", "name": "ジップパーカー（XL）", "price": 8500},
+      {"id": "body-bag", "name": "ボディバッグ", "price": 4500},
+      {"id": "bromide-holder", "name": "ブロマイドホルダー", "price": 2200},
+      {"id": "bromide", "name": "ランダムブロマイド", "price": 300, "note": "全6種"},
+      {"id": "gacha", "name": "まあやがちゃ ～statice ver.～", "price": 600},
+      {"id": "vinyl-shoulder-bag", "name": "ビニールショルダーバッグ", "price": 900}
+    ]
+  },
+  {
+    "id": "statice-2026",
+    "title": "statice",
+    "detail": "UCHIDA MAAYA Live House Tour 2026",
+    "date": "2026-09-06",
+    "dateLabel": "2026.09.06 – 09.27",
+    "theme": "statice",
+    "image": "statice.png",
+    "source": "https://uchidamaaya.jp/live/20260906_live2026_statice/",
+    "legacyStorageKey": "statice_goods_register_v2",
+    "products": [
+      {"id": "pamphlet", "name": "パンフレット", "price": 4000, "maxQty": 3},
+      {"id": "tshirt", "name": "Tシャツ（M / L / XL）", "price": 3800, "maxQty": 3},
+      {"id": "hoodie", "name": "ジップパーカー（L / XL）", "price": 8500, "maxQty": 3},
+      {"id": "sports-towel", "name": "スポーツタオル", "price": 2800, "maxQty": 3},
+      {"id": "bangle-light", "name": "バングルライト", "price": 3000, "maxQty": 3},
+      {"id": "body-bag", "name": "ボディバッグ", "price": 4500, "maxQty": 3},
+      {"id": "umbrella", "name": "折りたたみ傘", "price": 3800, "maxQty": 3},
+      {"id": "bottle-holder", "name": "ペットボトルホルダー", "price": 1600, "maxQty": 3},
+      {"id": "bromide-holder", "name": "ブロマイドホルダー", "price": 2200, "maxQty": 3},
+      {"id": "tour-sticker", "name": "ツアーステッカー", "price": 600, "maxQty": 3},
+      {"id": "acrylic", "name": "アクリルスタンド", "price": 1500, "maxQty": 3},
+      {"id": "bromide", "name": "ランダムブロマイド", "price": 300, "maxQty": 20},
+      {"id": "venue-keyholder", "name": "会場別ぷっくりアクリルキーホルダー", "price": 1200, "maxQty": 2},
+      {"id": "venue-card", "name": "会場別フレームシアーカード", "price": 900, "maxQty": 2},
+      {"id": "gacha", "name": "まあやがちゃ ～statice ver.～", "price": 600, "maxQty": 20}
+    ]
+  }
+]

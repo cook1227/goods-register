@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#241e2b">
+  <title>グッズレジ｜内田真礼グッズレジまとめ</title>
+  <link rel="stylesheet" href="./site.css">
+  <script type="module" src="./register.js"></script>
+</head>
+<body>
+  <nav class="register-nav" aria-label="サイト内ナビゲーション">
+    <div class="container"><a href="./"><span aria-hidden="true">←</span> 内田真礼グッズレジまとめ</a></div>
+  </nav>
+  <main class="container register-main" id="register">
+    <p class="load-status" id="load-status" role="status">グッズ情報を読み込み中…</p>
+    <noscript>グッズレジを表示するにはJavaScriptを有効にしてください。</noscript>
+    <div id="register-content" hidden>
+      <header class="register-header">
+        <div class="register-art"><img id="header-image" alt="" width="640" height="200"></div>
+        <div class="register-event">
+          <time id="event-date"></time>
+          <h1 id="event-title"></h1>
+          <p id="event-detail"></p>
+        </div>
+      </header>
+      <div class="total-bar">
+        <div>合計 <output id="sticky-total" aria-live="polite">￥0</output></div>
+        <a href="#receipt">購入リスト <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="register-layout">
+        <section class="goods" id="goods" aria-labelledby="goods-heading">
+          <div class="section-heading">
+            <h2 id="goods-heading">グッズ一覧</h2>
+            <button class="text-button" id="reset" type="button">数量をリセット</button>
+          </div>
+          <div class="product-list" id="product-list"></div>
+          <p class="source" id="source" hidden><a id="source-link">公式グッズ情報 <span aria-hidden="true">↗</span></a></p>
+        </section>
+        <section id="receipt" class="receipt-section" aria-labelledby="receipt-heading">
+          <h2 id="receipt-heading">購入リスト</h2>
+          <div class="receipt">
+            <p class="empty-receipt" id="empty-receipt">まだ商品が選ばれていません</p>
+            <ul class="receipt-items" id="receipt-items"></ul>
+            <div class="receipt-total"><span>合計</span><strong id="receipt-total">￥0</strong></div>
+            <div class="bonus" id="bonus" hidden>
+              <div><strong id="bonus-name"></strong><span id="bonus-rule"></span></div>
+              <strong id="bonus-quantity"></strong>
+            </div>
+          </div>
+          <button class="save-button" id="save-image" type="button">購入リストを画像で保存</button>
+          <p class="notice" id="notice" role="status"></p>
+          <a class="back-to-goods" href="#goods">数量入力に戻る ↑</a>
+        </section>
+      </div>
+    </div>
+  </main>
+  <template id="product-template">
+    <article class="product">
+      <div>
+        <h3 class="product-name"></h3>
+        <p class="product-note" hidden></p>
+        <div class="product-prices"><strong class="unit-price"></strong><span class="subtotal"></span></div>
+      </div>
+      <div class="quantity-control" role="group">
+        <button class="decrease" type="button">−</button>
+        <span class="quantity" aria-live="polite">0</span>
+        <button class="increase" type="button">＋</button>
+      </div>
+    </article>
+  </template>
+  <template id="receipt-item-template">
+    <li class="receipt-row">
+      <div><strong class="receipt-name"></strong><span class="receipt-detail"></span></div>
+      <strong class="receipt-price"></strong>
+    </li>
+  </template>
+</body>
+</html>
